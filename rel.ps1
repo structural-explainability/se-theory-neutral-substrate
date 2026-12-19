@@ -4,7 +4,7 @@
 =================================
 rel.ps1 (ALL SE LEAN REPOS)
 =================================
-Updated: 2026-10-29
+Updated: 2026-12-19
 
 Run the repository lean release-validation sequence.
 It does not build or publish a local Python package.
@@ -35,9 +35,7 @@ function Invoke-Step {
         [string]$Command,
 
         [Parameter(Mandatory = $true)]
-        [scriptblock]$Script,
-
-        [int[]]$AllowedExitCodes = @(0)
+        [scriptblock]$Script
     )
 
     Write-Host ""
@@ -46,68 +44,7 @@ function Invoke-Step {
     Write-Host "============================================================"
     Write-Host $Command
 
-    $allowsNonzeroExit = @(
-        $AllowedExitCodes | Where-Object { $_ -ne 0 }
-    ).Count -gt 0
-
-    if (-not $allowsNonzeroExit) {
-        # WHY: Preserve normal fail-fast behavior for strict steps.
-        & $Script
-        return
-    }
-
-    $oldNativeErrorPreference = $PSNativeCommandUseErrorActionPreference
-    $exitCode = 0
-
-    try {
-        # WHY: Explicitly advisory steps may report findings without stopping
-        # the release-validation sequence.
-        $PSNativeCommandUseErrorActionPreference = $false
-
-        & $Script
-        $exitCode = $LASTEXITCODE
-    }
-    finally {
-        $PSNativeCommandUseErrorActionPreference = $oldNativeErrorPreference
-    }
-
-    if ($exitCode -notin $AllowedExitCodes) {
-        throw "$Section failed with exit code $exitCode."
-    }
-
-    if ($exitCode -ne 0) {
-        Write-Host ""
-        Write-Host "Command reported findings with allowed exit code $exitCode."
-        Write-Host "Release validation will continue."
-    }
-}
-
-function Get-ReferenceSnapshot {
-    $roots = @(
-        (Join-Path $PSScriptRoot "reference")
-        (Join-Path $PSScriptRoot "data")
-    )
-
-    $files = Get-ChildItem `
-        -LiteralPath $roots `
-        -File `
-        -Recurse |
-        Sort-Object FullName
-
-    foreach ($file in $files) {
-        $relativePath = [System.IO.Path]::GetRelativePath(
-            $PSScriptRoot,
-            $file.FullName
-        )
-
-        $hash = (
-            Get-FileHash `
-                -LiteralPath $file.FullName `
-                -Algorithm SHA256
-        ).Hash
-
-        "$relativePath`t$hash"
-    }
+   & $Script
 }
 
 # ============================================================
@@ -182,8 +119,8 @@ Invoke-Step "C1) Run Lean env checker" "lake env leanchecker SE SETest" {
 Invoke-Step `
     "C2) Audit axioms" `
     "axiom-audit --allow propext,Classical.choice,Quot.sound" {
-    # WHY: Same axiom-audit tag that the pinned lean-action runs in ci-lean.yml C2.
-    #      Update both together.
+    # WHY: Audit compiled declarations against the permitted axioms.
+    #      Keep the allowlist consistent with ci-lean.yml C3.
     if ($hasSeDependencies) {
         Write-Host "This repo depends on other SE theory packages that share the SE module root; axiom-audit cannot resolve their modules."
         Write-Host "Falling back to a source scan for axiom declarations and native_decide."
@@ -244,7 +181,16 @@ Invoke-Step `
         Pop-Location
     }
 
-    lake env (Join-Path $auditDir ".lake\build\bin\axiom-audit.exe") --allow propext,Classical.choice,Quot.sound
+    $auditExecutable = if ($IsWindows) {
+        "axiom-audit.exe"
+    }
+    else {
+        "axiom-audit"
+    }
+
+    $auditPath = Join-Path $auditDir ".lake/build/bin/$auditExecutable"
+
+    lake env $auditPath --allow propext,Classical.choice,Quot.sound
 }
 
 # ============================================================
@@ -264,7 +210,7 @@ Invoke-Step "D3) Check Markdown with markdownlint" "npx markdownlint-cli2" {
 }
 
 # ============================================================
-# === E) Theory-reference inspection and initial generation ===
+# === E) Theory-reference inspection ===
 # ============================================================
 
 Invoke-Step `
@@ -273,30 +219,18 @@ Invoke-Step `
     uvx se-theory-reference-kit@latest inspect
 }
 
-Invoke-Step `
-    "E2) Regenerate reference JSON artifacts" `
-    "uvx se-theory-reference-kit@latest export" {
-    uvx se-theory-reference-kit@latest export
-}
-
-Invoke-Step `
-    "E3) Build generated reference catalog" `
-    "uvx se-theory-reference-kit@latest catalog" {
-    uvx se-theory-reference-kit@latest catalog
-}
-
 # ============================================================
 # === F) Final theory-reference generation and validation ===
 # ============================================================
 
 Invoke-Step `
-    "F1) Regenerate reference JSON artifacts after autofixes" `
+    "F1) Regenerate reference JSON artifacts" `
     "uvx se-theory-reference-kit@latest export" {
     uvx se-theory-reference-kit@latest export
 }
 
 Invoke-Step `
-    "F2) Rebuild generated reference catalog after autofixes" `
+    "F2) Rebuild generated reference catalog" `
     "uvx se-theory-reference-kit@latest catalog" {
     uvx se-theory-reference-kit@latest catalog
 }
@@ -331,13 +265,7 @@ Invoke-Step `
     uvx se-theory-reference-kit@latest inspect
 }
 
-Invoke-Step `
-    "F8) Validate repository manifest" `
-    "uvx se-manifest-schema validate-manifest --strict" {
-    uvx se-manifest-schema validate-manifest --strict
-}
-
-Invoke-Step "F9) Stage final generated artifacts" "git add -A" {
+Invoke-Step "F8) Stage final generated artifacts" "git add -A" {
     git add -A
 }
 

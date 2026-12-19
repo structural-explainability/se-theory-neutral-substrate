@@ -5,5 +5,180 @@
   "artifact": "traceability-registry",
   "reference_artifact": "traceability-registry",
   "reference_path": "reference/traceability-registry.toml",
-  "traceability": []
+  "traceability": [
+    {
+      "id": "trace-attribution-proposition-of-permitted-attribution-proposition",
+      "from": "attributionProposition_of_permittedAttributionProposition",
+      "to": [
+        "AttributionProposition",
+        "PermittedAttributionProposition"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-consistent-permitted-attribution-of-common-ground",
+      "from": "consistent_permittedAttribution_of_commonGround",
+      "to": [
+        "PermittedAttributionProposition",
+        "ReferentialCommonGround",
+        "FrameworkCompatibleCommitmentSet",
+        "Consistent"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-exists-entails-neg-of-framework-variant-proposition",
+      "from": "exists_entailsNeg_of_frameworkVariantProposition",
+      "to": [
+        "FrameworkVariantProposition",
+        "AdmissibleFramework",
+        "SubstrateFrameworkCommitments"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-exists-entails-of-framework-variant-proposition",
+      "from": "exists_entails_of_frameworkVariantProposition",
+      "to": [
+        "FrameworkVariantProposition",
+        "AdmissibleFramework",
+        "SubstrateFrameworkCommitments"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-extension-stability-of-neutral-by-design",
+      "from": "extensionStability_of_neutralByDesign",
+      "to": [
+        "NeutralByDesign",
+        "Neutral",
+        "ExtensionStability"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-interpretive-non-commitment-of-extension-stability",
+      "from": "interpretiveNonCommitment_of_extensionStability",
+      "to": [
+        "ExtensionStability",
+        "InterpretiveNonCommitment",
+        "FrameworkVariantProposition",
+        "Consistent"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-interpretive-non-commitment-of-neutral-by-design",
+      "from": "interpretiveNonCommitment_of_neutralByDesign",
+      "to": [
+        "NeutralByDesign",
+        "Neutral",
+        "InterpretiveNonCommitment"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-neutral-by-design-iff-foundational-layer-restricted",
+      "from": "neutralByDesign_iff_foundationalLayerRestricted",
+      "to": [
+        "CharacterizationHypothesis",
+        "Contestability",
+        "ReferentialCommonGround",
+        "NeutralByDesign",
+        "FoundationalLayerRestrictedToPermittedClasses"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-neutral-of-neutral-by-design",
+      "from": "neutral_of_neutralByDesign",
+      "to": [
+        "NeutralByDesign",
+        "Neutral",
+        "GuaranteedAtDesignTime"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-no-object-level-commitment-of-foundational-layer-restricted",
+      "from": "noObjectLevelCommitment_of_foundationalLayerRestricted",
+      "to": [
+        "CharacterizationHypothesis",
+        "Contestability",
+        "ReferentialCommonGround",
+        "FoundationalLayerRestrictedToPermittedClasses",
+        "ObjectLevelCausalOrNormativeCommitment",
+        "NoObjectLevelCausalOrNormativeCommitment"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-no-object-level-commitment-of-neutral-by-design",
+      "from": "noObjectLevelCommitment_of_neutralByDesign",
+      "to": [
+        "CharacterizationHypothesis",
+        "Contestability",
+        "ReferentialCommonGround",
+        "NeutralByDesign",
+        "FoundationalLayerRestrictedToPermittedClasses",
+        "NoObjectLevelCausalOrNormativeCommitment",
+        "neutralByDesign_iff_foundationalLayerRestricted",
+        "noObjectLevelCommitment_of_foundationalLayerRestricted"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-not-guaranteed-framework-invariant-of-contestability",
+      "from": "not_guaranteedFrameworkInvariant_of_contestability",
+      "to": [
+        "Contestability",
+        "ContestedCausalOrNormativeProposition",
+        "FrameworkInvariantProposition",
+        "GuaranteedAtDesignTime"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-permitted-attribution-compatible-of-common-ground",
+      "from": "permittedAttribution_compatible_of_referentialCommonGround",
+      "to": [
+        "ReferentialCommonGround",
+        "PermittedAttributionProposition",
+        "FrameworkCompatibleCommitmentSet"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-referential-commitments-compatible-of-common-ground",
+      "from": "referentialCommitments_compatible_of_referentialCommonGround",
+      "to": [
+        "ReferentialCommonGround",
+        "ReferentialCommitments",
+        "FrameworkCompatibleCommitmentSet"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-referential-common-ground-of-framework-compatible-commitment-set",
+      "from": "referentialCommonGround_of_frameworkCompatibleCommitmentSet",
+      "to": [
+        "ReferentialCommonGround",
+        "FrameworkCompatibleCommitmentSet",
+        "ReferentialCommitments",
+        "PermittedAttributionProposition",
+        "entailsBottom_permittedAttribution_iff"
+      ],
+      "relation": "depends_on"
+    },
+    {
+      "id": "trace-substrate-commitment-of-permitted-attribution-proposition",
+      "from": "substrateCommitment_of_permittedAttributionProposition",
+      "to": [
+        "PermittedAttributionProposition",
+        "ReferentialCommitments",
+        "SubstrateCommitment"
+      ],
+      "relation": "depends_on"
+    }
+  ]
 }
