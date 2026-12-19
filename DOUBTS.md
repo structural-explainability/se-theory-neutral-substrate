@@ -1,8 +1,9 @@
 # Research Doubts and Open Questions
 
 This document records the current research assessment,
-known limitations, unresolved questions, and safeguards
-against overclaiming for this theory.
+known limitations, and unresolved questions for this theory.
+Standing rules against overclaiming are recorded in
+[DECISIONS.md](./DECISIONS.md).
 
 For the three research criteria, doubt classifications,
 status definitions, and procedures, see the
@@ -149,61 +150,10 @@ whether its assumptions are satisfied.
 These questions concern the connection
 between a formal theorem and the scientific claim made about it.
 A theorem may be correct while its informal interpretation is too strong.
-Some of these doubts are addressed by permanent documentation
-rules rather than additional proofs.
+Concerns addressed by permanent documentation rules
+rather than additional proofs are recorded as standing rules in
+[DECISIONS.md](./DECISIONS.md).
 
-### UC-001. (STANDING RULES) Characterization Hypothesis
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might interpret the neutrality characterization
-as something derived from the minimal interfaces.
-But `CharacterizationHypothesis` is an explicit condition on a realization.
-
-#### Current Knowledge
-
-The associated equivalence theorems establish relationships
-under their stated conditions.
-They do not independently prove that
-every realization satisfies `CharacterizationHypothesis`.
-
-#### Standing Rules
-
-1. Always identify the characterization hypothesis when describing results that depend on it.
-2. Do not present conditional conclusions as unconditional consequences of the minimal interfaces.
-
-This limitation is recorded in the Proof Boundaries section of
-[DECISIONS.md](DECISIONS.md).
-
-### UC-002. (STANDING RULES) Neutrality Versus Neutrality by Design
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might confuse establishing neutrality with establishing the stronger property of neutrality by design.
-
-The latter includes a permitted design-time guarantee basis.
-
-#### Current Knowledge
-
-`neutral_of_restricted_of_commonGround` establishes neutrality under foundational restriction and Referential Common Ground.
-
-It does not independently establish neutrality by design.
-
-The separate theorem `neutralByDesign_iff_foundationalLayerRestricted` establishes a stronger conditional equivalence using `CharacterizationHypothesis`, Contestability, and Referential Common Ground.
-
-#### Standing Rules
-
-1. Distinguish semantic neutrality from neutrality by design.
-2. State additional assumptions whenever claiming the stronger result.
-
-The Proof Boundaries section of [DECISIONS.md](DECISIONS.md) records this distinction.
+**None currently identified.**
 
 <!-- markdownlint-enable MD024 -->

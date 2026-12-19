@@ -149,3 +149,71 @@ introduction, or elimination lemmas.
 Public imports and definition exposure serve different purposes:
 public imports provide access to declarations;
 exposure supports unfolding.
+
+---
+
+<!-- markdownlint-disable MD024 -->
+
+## Standing Rules
+
+Standing rules are continuing safeguards against misinterpretation
+or overclaiming.
+They are addressed by documentation practice rather than by additional proofs.
+Unresolved scientific questions and potential weaknesses
+are recorded in [DOUBTS.md](./DOUBTS.md).
+
+### SR-001. Characterization Hypothesis
+
+#### Research criterion
+
+Scientific Adequacy
+
+#### Context
+
+A reader might interpret the neutrality characterization
+as something derived from the minimal interfaces.
+But `CharacterizationHypothesis` is an explicit condition on a realization.
+
+#### Basis
+
+The associated equivalence theorems establish relationships
+under their stated conditions.
+They do not independently prove that
+every realization satisfies `CharacterizationHypothesis`.
+
+#### Rules
+
+1. Always identify the characterization hypothesis when describing results that depend on it.
+2. Do not present conditional conclusions as unconditional consequences of the minimal interfaces.
+
+This limitation is recorded in the Proof Boundaries section of
+[DECISIONS.md](DECISIONS.md).
+
+### SR-002. Neutrality Versus Neutrality by Design
+
+#### Research criterion
+
+Scientific Adequacy
+
+#### Context
+
+A reader might confuse establishing neutrality with establishing the stronger property of neutrality by design.
+
+The latter includes a permitted design-time guarantee basis.
+
+#### Basis
+
+`neutral_of_restricted_of_commonGround` establishes neutrality under foundational restriction and Referential Common Ground.
+
+It does not independently establish neutrality by design.
+
+The separate theorem `neutralByDesign_iff_foundationalLayerRestricted` establishes a stronger conditional equivalence using `CharacterizationHypothesis`, Contestability, and Referential Common Ground.
+
+#### Rules
+
+1. Distinguish semantic neutrality from neutrality by design.
+2. State additional assumptions whenever claiming the stronger result.
+
+The Proof Boundaries section of [DECISIONS.md](DECISIONS.md) records this distinction.
+
+<!-- markdownlint-enable MD024 -->
