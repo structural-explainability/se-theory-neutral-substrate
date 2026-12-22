@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/ci-lean.yml (ALL-SE-LEAN-REPOS)
 # ============================================================
-# UPDATED: 2026-10-29
+# UPDATED: 2026-12-21 A2 and C3
 
 name: CI (SE Lean)
 
@@ -47,6 +47,8 @@ jobs:
           build: false
           test: false
           lint: false
+          use-github-cache: false
+          # WHY: A restored build keeps compiled files for renamed or deleted modules, and leanchecker checks those too.
 
       - name: A3) Install uv (with caching and uv.lock awareness)
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -92,6 +94,12 @@ jobs:
           build: false
           test: false
           lint: false
+          use-github-cache: false
+          # WHY: Restoring here would bring back old compiled files just before the axiom audit.
+          axiom-audit: true
+          axiom-audit-allow: "propext,Classical.choice,Quot.sound"
+          # WHY: Verify that compiled declarations depend only on permitted axioms.
+          # REQ: Keep the axiom allowlist consistent with rel.ps1 C2.
 
       - name: C4) Scan source for axioms (repos with SE theory dependencies)
         if: steps.se-deps.outputs.has_se_deps == 'true'
