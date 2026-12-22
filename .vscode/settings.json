@@ -18,9 +18,6 @@
 //      Formatting is not automatically triggered when files are saved.
 //      Users can explicitly request formatting when needed.
 //
-// SKILLS: VS Code, workspace settings, code formatting, JSONC,
-//         project configuration, and team collaboration.
-//
 // REQ: Shared settings MUST NOT modify Python environments, terminals,
 //      execution commands, or other unrelated development behavior.
 //
