@@ -6,19 +6,11 @@ rel.ps1 (ALL SE LEAN REPOS)
 =================================
 Updated: 2026-12-23
 
-WHAT: Run the repository Lean release-validation sequence.
-WHEN: Before tagging a release, and after changing any Lean file, lakefile.toml,
-      lean-toolchain, CITATION.cff, SE_MANIFEST.toml, or Markdown.
-WHY: Confirms the Lean source builds with warnings as failures, its tests run,
-     its linter passes, no unapproved axiom is introduced, and the repository
-     files validate.
+WHY: Run every Lean release check before tagging a release.
 HOW: Run from the repository root in PowerShell 7.3 or later:
 
      .\rel.ps1
 
-TOOLS: elan, lake, git, uvx (cffconvert, se-manifest-schema,
-       se-theory-reference-kit), npx (markdownlint-cli2).
-SKILLS: Lean 4, Lake, release validation, PowerShell.
 REQ: Repository MUST contain a lint/ folder with its own Lean lint package.
 REQ: Keep this file identical in every SE Lean repository.
 OBS: It does not build or publish a local Python package. Python checks are
