@@ -4,13 +4,49 @@
 =================================
 rel.ps1 (ALL SE LEAN REPOS)
 =================================
-Updated: 2026-12-19
+Updated: 2026-12-23
 
-Run the repository lean release-validation sequence.
-It does not build or publish a local Python package.
-Pre-checks: .github/workflows/ci-lean.yml
+WHAT: Run the repository Lean release-validation sequence.
+WHEN: Before tagging a release, and after changing any Lean file, lakefile.toml,
+      lean-toolchain, CITATION.cff, SE_MANIFEST.toml, or Markdown.
+WHY: Confirms the Lean source builds with warnings as failures, its tests run,
+     its linter passes, no unapproved axiom is introduced, and the repository
+     files validate.
+HOW: Run from the repository root in PowerShell 7.3 or later:
 
-Run with:
+     .\rel.ps1
+
+TOOLS: elan, lake, git, uvx (cffconvert, se-manifest-schema,
+       se-theory-reference-kit), npx (markdownlint-cli2).
+SKILLS: Lean 4, Lake, release validation, PowerShell.
+REQ: Repository MUST contain a lint/ folder with its own Lean lint package.
+REQ: Keep this file identical in every SE Lean repository.
+OBS: It does not build or publish a local Python package. Python checks are
+     in sit.ps1.
+OBS: Pre-checks: .github/workflows/ci-lean.yml.
+OBS: Repositories that depend on other SE theory packages share the SE module
+     root, so leanchecker and axiom-audit cannot resolve the modules (step C).
+     The source scan runs instead, as in ci-lean.yml.
+OBS: Repositories without reference/theory-reference.toml are not theories.
+     The theory-reference steps (E and F) are skipped there.
+OBS: #Requires 7.3 because $PSNativeCommandUseErrorActionPreference needs it.
+
+As Needed:
+
+Windows PowerShell ERROR: Execution Policy / Not Digitally Signed
+When running a PowerShell script (.ps1) on Windows, you may see:
+
+File cannot be loaded because it is not digitally signed.
+You cannot run this script on the current system.
+
+If you have reviewed the script and trust its source,
+you can temporarily allow it to run in the current PowerShell session.
+
+Run:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+Then:
 
 .\rel.ps1
 #>
@@ -209,64 +245,73 @@ Invoke-Step "D3) Check Markdown with markdownlint" "npx markdownlint-cli2" {
     npx markdownlint-cli2
 }
 
-# ============================================================
-# === E) Theory-reference inspection ===
-# ============================================================
+# WHY: Only theory repositories declare a theory reference.
+$theoryReference = Join-Path $PSScriptRoot "reference/theory-reference.toml"
 
-Invoke-Step `
-    "E1) Inspect resolved theory-reference declarations" `
-    "uvx se-theory-reference-kit@latest inspect" {
-    uvx se-theory-reference-kit@latest inspect
+if (Test-Path -LiteralPath $theoryReference -PathType Leaf) {
+    # ============================================================
+    # === E) Theory-reference inspection ===
+    # ============================================================
+
+    Invoke-Step `
+        "E1) Inspect resolved theory-reference declarations" `
+        "uvx se-theory-reference-kit@latest inspect" {
+        uvx se-theory-reference-kit@latest inspect
+    }
+
+    # ============================================================
+    # === F) Final theory-reference generation and validation ===
+    # ============================================================
+
+    Invoke-Step `
+        "F1) Regenerate reference JSON artifacts" `
+        "uvx se-theory-reference-kit@latest export" {
+        uvx se-theory-reference-kit@latest export
+    }
+
+    Invoke-Step `
+        "F2) Rebuild generated reference catalog" `
+        "uvx se-theory-reference-kit@latest catalog" {
+        uvx se-theory-reference-kit@latest catalog
+    }
+
+    Invoke-Step `
+        "F3) Confirm generated JSON artifacts are current" `
+        "uvx se-theory-reference-kit@latest export --check" {
+        uvx se-theory-reference-kit@latest export --check
+    }
+
+    Invoke-Step `
+        "F4) Confirm generated reference catalog is current" `
+        "uvx se-theory-reference-kit@latest catalog --check" {
+        uvx se-theory-reference-kit@latest catalog --check
+    }
+
+    Invoke-Step `
+        "F5) Validate reference artifacts" `
+        "uvx se-theory-reference-kit@latest validate" {
+        uvx se-theory-reference-kit@latest validate
+    }
+
+    Invoke-Step `
+        "F6) Run strict reference validation" `
+        "uvx se-theory-reference-kit@latest validate --strict" {
+        uvx se-theory-reference-kit@latest validate --strict
+    }
+
+    Invoke-Step `
+        "F7) Inspect final resolved declarations" `
+        "uvx se-theory-reference-kit@latest inspect" {
+        uvx se-theory-reference-kit@latest inspect
+    }
+
+    Invoke-Step "F8) Stage final generated artifacts" "git add -A" {
+        git add -A
+    }
 }
-
-# ============================================================
-# === F) Final theory-reference generation and validation ===
-# ============================================================
-
-Invoke-Step `
-    "F1) Regenerate reference JSON artifacts" `
-    "uvx se-theory-reference-kit@latest export" {
-    uvx se-theory-reference-kit@latest export
-}
-
-Invoke-Step `
-    "F2) Rebuild generated reference catalog" `
-    "uvx se-theory-reference-kit@latest catalog" {
-    uvx se-theory-reference-kit@latest catalog
-}
-
-Invoke-Step `
-    "F3) Confirm generated JSON artifacts are current" `
-    "uvx se-theory-reference-kit@latest export --check" {
-    uvx se-theory-reference-kit@latest export --check
-}
-
-Invoke-Step `
-    "F4) Confirm generated reference catalog is current" `
-    "uvx se-theory-reference-kit@latest catalog --check" {
-    uvx se-theory-reference-kit@latest catalog --check
-}
-
-Invoke-Step `
-    "F5) Validate reference artifacts" `
-    "uvx se-theory-reference-kit@latest validate" {
-    uvx se-theory-reference-kit@latest validate
-}
-
-Invoke-Step `
-    "F6) Run strict reference validation" `
-    "uvx se-theory-reference-kit@latest validate --strict" {
-    uvx se-theory-reference-kit@latest validate --strict
-}
-
-Invoke-Step `
-    "F7) Inspect final resolved declarations" `
-    "uvx se-theory-reference-kit@latest inspect" {
-    uvx se-theory-reference-kit@latest inspect
-}
-
-Invoke-Step "F8) Stage final generated artifacts" "git add -A" {
-    git add -A
+else {
+    Write-Host ""
+    Write-Host "SKIPPED: E and F theory-reference steps; this repo has no reference/theory-reference.toml."
 }
 
 # ============================================================
