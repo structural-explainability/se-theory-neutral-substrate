@@ -4,7 +4,7 @@
 =================================
 rel.ps1 (ALL SE LEAN REPOS)
 =================================
-Updated: 2026-12-23
+Updated: 2026-12-24
 
 WHY: Run every Lean release check before tagging a release.
 HOW: Run from the repository root in PowerShell 7.3 or later:
@@ -127,11 +127,14 @@ Invoke-Step "B3) Run Lean linter" "cd lint; lake update; lake lint" {
 # === C) Check lean and SE project files ===
 # ============================================================
 
-$packagesDir = Join-Path $PSScriptRoot ".lake\packages"
+# WHY: lake-manifest.json lists the packages this repo uses. Folders in
+#      .lake/packages can be left over from dependencies it no longer has.
+$manifestPath = Join-Path $PSScriptRoot "lake-manifest.json"
 $hasSeDependencies = $false
 
-if (Test-Path -LiteralPath $packagesDir) {
-    $seDependencies = @(Get-ChildItem -LiteralPath $packagesDir -Directory -Filter "se-theory-*")
+if (Test-Path -LiteralPath $manifestPath) {
+    $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+    $seDependencies = @($manifest.packages | Where-Object { $_.name -match '^«?se-theory-' })
     $hasSeDependencies = $seDependencies.Count -gt 0
 }
 
