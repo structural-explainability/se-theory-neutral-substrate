@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/deploy-zensical-lean.yml (CUSTOM LEAN+ALL-PY-REPOS)
 # ============================================================
-# Updated: 2026-10-30
+# Updated: 2026-12-23
 #
 # WHY: Build and deploy documentation to GitHub Pages on pushes to main.
 # REQ: Repo Settings -> Pages -> Build and deployment -> Source:
@@ -25,7 +25,9 @@ permissions:
   pages: write # WHY: Required to deploy to GitHub Pages.
 
 concurrency:
-  group: github-pages
+  group: github-pages-lean
+  # WHY: A separate group keeps deploy-zensical.yml, if present, from
+  #      cancelling this workflow before its check can report the problem.
   cancel-in-progress: true
   # WHY: GitHub Pages is a shared deployment target.
   # WHY: A newer documentation build supersedes earlier builds.
@@ -52,6 +54,17 @@ jobs:
         with:
           persist-credentials: false
         # WHY: Required so all subsequent steps can access repo files.
+
+      - name: A1b) Require this to be the only docs deploy
+        run: |
+          if [ -f ".github/workflows/deploy-zensical.yml" ]; then
+            echo "::error title=Two docs deploys::Remove .github/workflows/deploy-zensical.yml. deploy-zensical-lean.yml publishes this site, including the Lean docs."
+            exit 1
+          fi
+        # WHY: Both workflows publish the whole site, and deploy-zensical.yml
+        #      publishes it without the Lean docs.
+        # OBS: deploy-zensical.yml is standard in every Zensical repository
+        #      and does not know about this file, so the check belongs here.
 
       - name: A2) Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
