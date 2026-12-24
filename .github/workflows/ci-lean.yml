@@ -1,9 +1,35 @@
 # ============================================================
 # .github/workflows/ci-lean.yml (ALL-SE-LEAN-REPOS)
 # ============================================================
-# UPDATED: 2026-12-21 A2 and C3
+# Updated: 2026-12-23
+#
+# WHAT: Builds the Lean project from its current source, then checks the
+#       compiled proofs, the axioms they use, and the project metadata.
+#
+# WHY: Continuous Integration (CI) confirms that every Lean declaration
+#      compiles and passes an independent re-check on a clean machine.
+#
+# REQ: CI MUST NOT introduce rules that are not reproducible locally.
+# REQ: Repository MUST contain lakefile.toml, lean-toolchain, CITATION.cff,
+#      and SE_MANIFEST.toml, with Lean source in SE/ and SETest/.
+# REQ: Keep this file identical in every SE Lean repository.
+#
+# OBS: CI validates only; it never persists file changes.
+# OBS: Lean is built from scratch on every run (see A2). No saved Lean build
+#      is restored, so renamed or deleted modules cannot linger.
+# OBS: Repositories that depend on other SE theory packages run C4
+#      in place of C2 and C3.
+# ============================================================
+
+# ============================================================
+# === ACTIONS TAB NAME FOR THIS WORKFLOW ===
+# ============================================================
 
 name: CI (SE Lean)
+
+# ============================================================
+# === TRIGGER ON ===
+# ============================================================
 
 on:
   push:
@@ -12,19 +38,32 @@ on:
     branches: [main] # WHY: Run on pull requests targeting main branch.
   workflow_dispatch: # WHY: Allow manual triggering from Actions tab.
 
+# ============================================================
+# === PERMISSIONS/CONCURRENCY/ENVIRONMENT ===
+# ============================================================
+
 permissions: # WHY: Use least privileges required.
-  contents: read
+  contents: read # WHY: CI validates repository contents and never pushes changes.
 
 concurrency:
   group: ci-lean-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
   # WHY: Cancel a running CI check when new code is pushed to the same branch.
+  # OBS: Different PRs and branches still run independently.
 
 env:
   PYTHONUNBUFFERED: "1" # WHY: Real-time logging.
   PYTHONIOENCODING: "utf-8" # WHY: Ensure UTF-8 encoding for international characters.
 
+# ============================================================
+# === JOBS ===
+# ============================================================
+
 jobs:
+  # ============================================================
+  # === JOB: LEAN CI (CONTINUOUS INTEGRATION) ===
+  # ============================================================
+
   lean-ci:
     name: Build Lean and export contract
     runs-on: ubuntu-latest # WHY: Linux environment matches most production deployments.
@@ -32,14 +71,14 @@ jobs:
 
     steps:
       # ============================================================
-      # A) ASSEMBLE: Get code and set up Lean
+      # === A) ASSEMBLE: Get code and set up Lean ===
       # ============================================================
 
       - name: A1) Checkout repository code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
-        # WHY: Required so all subsequent steps can access repo files.
+          persist-credentials: false # WHY: Subsequent steps do not need Git credentials.
+          # WHY: Required so all subsequent steps can access repo files.
 
       - name: A2) Set up Lean toolchain
         uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
@@ -47,6 +86,7 @@ jobs:
           build: false
           test: false
           lint: false
+          # WHY: Only install Lean here; the steps below build and test it.
           use-github-cache: false
           # WHY: A restored build keeps compiled files for renamed or deleted modules, and leanchecker checks those too.
 
@@ -59,8 +99,9 @@ jobs:
           # WHY: Invalidate dependency cache when the committed lockfile changes.
 
       # ============================================================
-      # B) BUILD: Compile Lean project
+      # === B) BUILD: Compile Lean project ===
       # ============================================================
+
       - name: B1) Build Lean project
         run: lake build --wfail
         # WHY: Compiles the public Lean theory surface; --wfail fails the build on any warning, including `sorry`.
@@ -70,8 +111,9 @@ jobs:
         # WHY: Confirms the declared Lean test imports and public surface compile.
 
       # ============================================================
-      # C) VERIFY: Re-check compiled proofs and audit axioms
+      # === C) VERIFY: Re-check compiled proofs and audit axioms ===
       # ============================================================
+
       - name: C1) Detect other SE theory packages
         id: se-deps
         run: |
@@ -81,6 +123,8 @@ jobs:
             echo "has_se_deps=false" >> "$GITHUB_OUTPUT"
           fi
         # WHY: Repos that depend on other SE theory packages share the SE module root, which leanchecker and axiom-audit cannot resolve across packages.
+        # OBS: Independent checking with `lake check --paranoid` is deferred for the same reason.
+        #      Revisit when cross-package module resolution supports shared SE roots.
 
       - name: C2) Re-check compiled proofs with leanchecker
         if: steps.se-deps.outputs.has_se_deps == 'false'
@@ -94,12 +138,13 @@ jobs:
           build: false
           test: false
           lint: false
+          # WHY: Only audit axioms here; the project is already built and tested.
           use-github-cache: false
           # WHY: Restoring here would bring back old compiled files just before the axiom audit.
           axiom-audit: true
           axiom-audit-allow: "propext,Classical.choice,Quot.sound"
           # WHY: Verify that compiled declarations depend only on permitted axioms.
-          # REQ: Keep the axiom allowlist consistent with rel.ps1 C2.
+          # REQ: Keep the axiom allowlist consistent with rel.ps1 C2, where the repository has one.
 
       - name: C4) Scan source for axioms (repos with SE theory dependencies)
         if: steps.se-deps.outputs.has_se_deps == 'true'
@@ -112,8 +157,9 @@ jobs:
         # WHY: Fallback for repos where axiom-audit cannot resolve upstream SE modules; upstream repos are audited by their own CI.
 
       # ============================================================
-      # D) DO FINAL SE PROJECT CHECKS
+      # === D) DO FINAL SE PROJECT CHECKS ===
       # ============================================================
+
       - name: D1) Validate CITATION.cff
         run: uvx cffconvert --validate
         # WHY: Catch malformed citation metadata before it reaches the archive record.
