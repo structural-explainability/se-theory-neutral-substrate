@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/deploy-zensical-lean.yml (CUSTOM LEAN+ALL-PY-REPOS)
 # ============================================================
-# Updated: 2026-12-23
+# Updated: 2026-12-26
 #
 # WHY: Build and deploy documentation to GitHub Pages on pushes to main.
 # REQ: Repo Settings -> Pages -> Build and deployment -> Source:
@@ -149,6 +149,26 @@ jobs:
         # WHY: Catch a silent build failure before attempting to upload an empty artifact.
         # OBS: Zensical outputs to site/ by default; update this path if zensical.toml
         #      configures a different output directory.
+
+      # ============================================================
+      # BL) BUILD LEANGUISH PAGES (CUSTOM)
+      # ============================================================
+
+      - name: BL1) CUSTOM Build Leanguish pages
+        run: |
+          lake build
+          uvx se-leanguish-kit@latest . --pages site/leanguish
+        # WHY: Publish a reading page for each Lean file under /leanguish/.
+        # REQ: Lean definitions MUST be built before they are read.
+        # OBS: Run before the Lean API steps, which can change the compiled library folders.
+
+      - name: BL2) CUSTOM Verify Leanguish pages
+        run: |
+          test -f site/leanguish/index.html
+          test -f site/leanguish/entries.js
+          echo "- Leanguish pages: site/leanguish/index.html" \
+            >> "$GITHUB_STEP_SUMMARY"
+        # WHY: Stop before deployment if the pages are missing.
 
       # ============================================================
       # BB) BUILD LEAN API DOCUMENTATION (CUSTOM)

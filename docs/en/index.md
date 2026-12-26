@@ -11,6 +11,7 @@ Lean source files under `SE/` are authoritative for formal definitions,
 predicates, assumptions, theorems, and proof obligations.
 
 - [Lean API Reference](https://structural-explainability.github.io/se-theory-neutral-substrate/lean/)
+- [Leanguish Readings](https://structural-explainability.github.io/se-theory-neutral-substrate/leanguish/)
 - [GitHub Repository](https://github.com/structural-explainability/se-theory-neutral-substrate)
 - [Paper: Neutral Substrates (arXiv:2601.14271)](https://doi.org/10.48550/arXiv.2601.14271)
 - [Reference registries](https://github.com/structural-explainability/se-theory-neutral-substrate/tree/main/reference)
