@@ -1,0 +1,53 @@
+# ============================================================
+# reference/leanguish.toml
+# ============================================================
+# Introduction and starting points for the Leanguish pages.
+#
+# WHY: Say what motivates this repository and which names to read first.
+# REQ: Names MUST be full Lean names that the reference tables list.
+# OBS: Descriptions, readings, and dependencies come from their own sources.
+#      Do not repeat them here.
+# OBS: This file is optional, and so is each entry.
+
+schema = "se-leanguish"
+schema_version = "0.1.0"
+
+# === Introduction ===
+
+[overview]
+# Plain text. A blank line starts a new paragraph.
+introduction = """
+A shared representation of an event need not commit its users to a
+particular explanation of that event. An industrial incident record may
+identify equipment, observations, and recorded events without determining
+the cause of the incident or assigning responsibility.
+
+Neutral Substrate theory formalizes conditions under which a shared
+foundational representation remains compatible with multiple admissible
+interpretations. It distinguishes commitments needed to establish what is
+being described from commitments concerning its explanation or evaluation.
+Its central result assumes that the first kind of commitment is compatible
+with every admissible interpretation. That assumption must be justified
+separately for any particular representation.
+"""
+
+# === Reading Order ===
+
+[reading]
+# A few names to read first, in order.
+start = [
+    "SE.Substrate.SubstrateSystem",
+    "SE.Substrate.ReferentialCommitments",
+    "SE.Framework.AdmissibleFramework",
+    "SE.NeutralSubstrate.FoundationalLayerRestrictedToPermittedClasses",
+    "SE.NeutralSubstrate.Assumptions.ReferentialCommonGround",
+    "SE.NeutralSubstrate.Neutrality.Neutral",
+    "SE.NeutralSubstrate.Neutrality.neutral_of_restricted_of_commonGround",
+]
+
+# Other names that deserve emphasis.
+highlight = [
+    "SE.NeutralSubstrate.Assumptions.Contestability",
+    "SE.NeutralSubstrate.Neutrality.NeutralByDesign",
+    "SE.NeutralSubstrate.CharacterizationHypothesis",
+]
