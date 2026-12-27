@@ -58,9 +58,20 @@ kind = "lean-theorem-set"
 status = "active"
 symbols = [
     "SE.NeutralSubstrate.Neutrality.interpretiveNonCommitment_of_extensionStability",
+    "SE.NeutralSubstrate.Neutrality.neutral_iff_extensionStability",
 ]
 path = "SE/NeutralSubstrate/Neutrality/PropertyRelation.lean"
-reason = "Machine-checked relation between extension stability and interpretive non-commitment."
+reason = "Machine-checked relations among extension stability, interpretive non-commitment, and neutrality."
+
+[provides.formalization.common_ground_necessity]
+kind = "lean-theorem-set"
+status = "canonical"
+symbols = [
+    "SE.NeutralSubstrate.Neutrality.commonGround_of_neutral",
+    "SE.NeutralSubstrate.Neutrality.neutral_iff_commonGround_of_restricted",
+]
+path = "SE/NeutralSubstrate/Neutrality/Necessity.lean"
+reason = "Machine-checked necessity of referential common ground for neutrality, and their equivalence under foundational restriction."
 
 [provides.formalization.neutrality_constraint]
 kind = "lean-theorem-set"
@@ -103,6 +114,9 @@ includes = [
     "extension stability",
     "neutrality and neutrality by design",
     "sufficiency of foundational restriction for extension stability and neutrality under referential common ground",
+    "necessity of referential common ground for neutrality, and their equivalence under foundational restriction",
+    "equivalence of neutrality and extension stability",
+    "refutation by admissible frameworks as a sufficient condition for contestability",
     "the Neutral Substrate constraint",
     "machine-checked Lean definitions and theorems",
     "theory-reference declarations and generated reference artifacts",

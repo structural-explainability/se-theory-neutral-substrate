@@ -21,5 +21,6 @@ namespace SETest.NeutralSubstrate.Assumptions.Contestability
 #check SE.NeutralSubstrate.Assumptions.Contestability
 #check SE.NeutralSubstrate.Assumptions.contestability_iff
 #check SE.NeutralSubstrate.Assumptions.not_guaranteedFrameworkInvariant_of_contestability
+#check SE.NeutralSubstrate.Assumptions.contestability_of_refuted
 
 end SETest.NeutralSubstrate.Assumptions.Contestability

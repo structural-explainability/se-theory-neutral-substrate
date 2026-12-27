@@ -32,6 +32,8 @@ import SETest.NeutralSubstrate.Neutrality.InterpretiveNonCommitment
 import SETest.NeutralSubstrate.Neutrality.ExtensionStability
 import SETest.NeutralSubstrate.Neutrality.PropertyRelation
 import SETest.NeutralSubstrate.Neutrality.ByDesign
+import SETest.NeutralSubstrate.Neutrality.Sufficiency
+import SETest.NeutralSubstrate.Neutrality.Necessity
 import SETest.NeutralSubstrate.Model.Model
 import SETest.NeutralSubstrate.Constraint
 import SETest.NeutralSubstrate.Spec

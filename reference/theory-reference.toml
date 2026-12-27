@@ -68,6 +68,7 @@ public_modules = [
     "SE.NeutralSubstrate.Neutrality.PropertyRelation",
     "SE.NeutralSubstrate.Neutrality.ByDesign",
     "SE.NeutralSubstrate.Neutrality.Sufficiency",
+    "SE.NeutralSubstrate.Neutrality.Necessity",
     "SE.NeutralSubstrate.Constraint",
     "SE.NeutralSubstrate.Spec",
 ]

@@ -261,6 +261,14 @@ source_module = "SE.NeutralSubstrate.Assumptions.Contestability"
 status = "proved"
 description = "Under contestability, a contested causal or normative proposition is not guaranteed at design time to be framework invariant."
 
+[theorem.contestability_of_refuted]
+id = "contestability_of_refuted"
+name = "Refutation establishes contestability"
+lean_symbol = "SE.NeutralSubstrate.Assumptions.contestability_of_refuted"
+source_module = "SE.NeutralSubstrate.Assumptions.Contestability"
+status = "proved"
+description = "If, for every contested causal or normative proposition, some admissible framework combined with the substrate entails its negation, then contestability holds."
+
 # ============================================================
 # === REFERENTIAL COMMON GROUND ===
 # ============================================================
@@ -437,6 +445,14 @@ source_module = "SE.NeutralSubstrate.Neutrality.PropertyRelation"
 status = "proved"
 description = "Extension stability implies interpretive non-commitment. The converse is not derived from the abstract consequence interface, which assumes no explosion principle."
 
+[theorem.neutral_iff_extensionStability]
+id = "neutral_iff_extensionStability"
+name = "Neutrality is extension stability"
+lean_symbol = "SE.NeutralSubstrate.Neutrality.neutral_iff_extensionStability"
+source_module = "SE.NeutralSubstrate.Neutrality.PropertyRelation"
+status = "proved"
+description = "A substrate is neutral exactly when it is consistent with every admissible framework. Checking a finite selection of frameworks does not establish this."
+
 # ============================================================
 # === NEUTRALITY BY DESIGN ===
 # ============================================================
@@ -516,6 +532,26 @@ lean_symbol = "SE.NeutralSubstrate.Neutrality.neutral_of_restricted_of_commonGro
 source_module = "SE.NeutralSubstrate.Neutrality.Sufficiency"
 status = "proved"
 description = "Under referential common ground, restricting substrate commitments to referential commitments and permitted attribution propositions yields neutrality. This result does not establish neutrality by design."
+
+# ============================================================
+# === NECESSITY OF REFERENTIAL COMMON GROUND ===
+# ============================================================
+
+[theorem.commonGround_of_neutral]
+id = "commonGround_of_neutral"
+name = "Neutrality entails referential common ground"
+lean_symbol = "SE.NeutralSubstrate.Neutrality.commonGround_of_neutral"
+source_module = "SE.NeutralSubstrate.Neutrality.Necessity"
+status = "proved"
+description = "Every neutral substrate satisfies referential common ground. Foundational restriction is not assumed."
+
+[theorem.neutral_iff_commonGround_of_restricted]
+id = "neutral_iff_commonGround_of_restricted"
+name = "Neutrality is common ground under foundational restriction"
+lean_symbol = "SE.NeutralSubstrate.Neutrality.neutral_iff_commonGround_of_restricted"
+source_module = "SE.NeutralSubstrate.Neutrality.Necessity"
+status = "proved"
+description = "When substrate commitments are restricted to referential commitments and permitted attribution propositions, a substrate is neutral exactly when referential common ground holds. This result does not establish neutrality by design."
 
 # ============================================================
 # === NEUTRALITY CONSTRAINT ===

@@ -8,6 +8,7 @@ module
 public import SE.NeutralSubstrate.Classification.ContestedCausalOrNormative
 public import SE.NeutralSubstrate.DesignTimeGuarantee
 public import SE.NeutralSubstrate.FrameworkRelative.Invariant
+public import SE.NeutralSubstrate.FrameworkRelative.InvariantRefutation
 
 /-!
 # Contestability
@@ -22,6 +23,10 @@ guaranteed framework-invariant at design time.
 The assumption does not state that every contested proposition is actually
 framework-variant. It states that framework invariance for such a proposition
 cannot be established from a permitted design-time basis.
+
+A sufficient condition is also given:
+some admissible framework refutes each contested proposition.
+Whether such frameworks exist is a question about a realization.
 
 No decidability, finiteness, enumeration, or effective search procedure is
 assumed.
@@ -118,6 +123,45 @@ theorem not_guaranteedFrameworkInvariant_of_contestability
     ¬ GuaranteedAtDesignTime D
       (FrameworkInvariantProposition C S s M p) :=
   hcontestability p hp
+
+-- RR.DEFINES: SE.NeutralSubstrate.Assumptions.contestability_of_refuted
+/--
+Contestability holds when, for every contested causal or normative
+proposition, some admissible framework refutes it: the substrate combined
+with that framework entails its object-language negation.
+
+A refuted proposition is not framework-invariant, and design-time guarantees
+are sound, so no permitted basis guarantees its invariance.
+-/
+theorem contestability_of_refuted
+    {L : PropositionalLanguage.{u}}
+    {R : ReferentCarriers.{v}}
+    {C : ConsequenceSystem L}
+    {K : CausalNormativeClassification.{u, x} L}
+    {c : K.Context}
+    {G : InterpretiveStatusFixing.{u, x} L K.Context}
+    {S : SubstrateSystem.{u, v, w} L R}
+    {F : ReferentialFixing L R}
+    {s : S.Carrier}
+    {M : FrameworkSystem.{u, y} L.carrier}
+    {D : DesignTimeGuaranteeSystem.{z}}
+    (hrefuted :
+      ∀ p,
+        p ∈ ContestedCausalOrNormativeClass C K c G S F s →
+          ∃ framework,
+            framework ∈ FrameworkClass C M ∧
+              C.entails
+                (SubstrateFrameworkCommitments S s M framework)
+                (L.neg p)) :
+    Contestability C K c G S F s M D := by
+  apply contestability_iff.mpr
+  intro p hp hguaranteed
+  obtain ⟨framework, hframework, hneg⟩ := hrefuted p hp
+  exact
+    not_entails_neg_of_frameworkInvariantProposition
+      (holds_of_guaranteedAtDesignTime hguaranteed)
+      hframework
+      hneg
 
 end
 

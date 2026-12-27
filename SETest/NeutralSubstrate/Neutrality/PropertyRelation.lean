@@ -19,5 +19,6 @@ set_option autoImplicit false
 namespace SETest.NeutralSubstrate.Neutrality.PropertyRelation
 
 #check SE.NeutralSubstrate.Neutrality.interpretiveNonCommitment_of_extensionStability
+#check SE.NeutralSubstrate.Neutrality.neutral_iff_extensionStability
 
 end SETest.NeutralSubstrate.Neutrality.PropertyRelation

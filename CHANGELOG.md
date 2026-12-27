@@ -17,6 +17,13 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   updated after every push.
 - Introduction and recommended starting points for the Leanguish pages,
   in `reference/leanguish.toml`.
+- `Neutrality/Necessity.lean`: every neutral substrate satisfies
+  Referential Common Ground, and the two are equivalent under the
+  foundational-layer restriction.
+- `neutral_iff_extensionStability` in `Neutrality/PropertyRelation.lean`.
+- `contestability_of_refuted` in `Assumptions/Contestability.lean`:
+  a sufficient condition for Contestability.
+- Tests for `Neutrality/Sufficiency.lean`.
 
 ### Changed
 

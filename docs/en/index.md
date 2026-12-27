@@ -55,6 +55,7 @@ flowchart TB
     end
     subgraph L6["Results and hypotheses"]
         J["Semantic Sufficiency of the Foundational-Layer Restriction"]
+        N["Necessity of Referential Common Ground"]
         K["Characterization Hypothesis"]
     end
 
@@ -74,6 +75,7 @@ flowchart TB
     I --> J
     G1 --> J
     E --> J
+    J --> N
     I --> K
     G1 --> K
     G2 --> K
@@ -89,7 +91,7 @@ flowchart TB
 
 The diagram summarizes the dependency structure of the Lean theory.
 Arrows summarize theory dependencies, not logical implication;
-the sufficiency result is proved,
+the sufficiency and necessity results are proved,
 while the characterization remains an explicit hypothesis on realizations.
 
 ## Scope

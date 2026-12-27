@@ -31,6 +31,14 @@
       "description": "The characterization hypothesis is equivalent to the statement that, under contestability and referential common ground, neutrality by design is equivalent to restricting the foundational layer to the permitted classes and that restriction excludes object-level causal or normative commitments."
     },
     {
+      "id": "commonGround_of_neutral",
+      "name": "Neutrality entails referential common ground",
+      "lean_symbol": "SE.NeutralSubstrate.Neutrality.commonGround_of_neutral",
+      "source_module": "SE.NeutralSubstrate.Neutrality.Necessity",
+      "status": "proved",
+      "description": "Every neutral substrate satisfies referential common ground. Foundational restriction is not assumed."
+    },
+    {
       "id": "consistent_combine_of_frameworkCompatibleCommitmentSet",
       "name": "Framework-compatible commitment set remains consistent",
       "lean_symbol": "SE.NeutralSubstrate.FrameworkRelative.consistent_combine_of_frameworkCompatibleCommitmentSet",
@@ -93,6 +101,14 @@
       "source_module": "SE.NeutralSubstrate.Assumptions.Contestability",
       "status": "proved",
       "description": "Contestability is equivalent to the exclusion of design-time guarantees of framework invariance for every contested causal or normative proposition."
+    },
+    {
+      "id": "contestability_of_refuted",
+      "name": "Refutation establishes contestability",
+      "lean_symbol": "SE.NeutralSubstrate.Assumptions.contestability_of_refuted",
+      "source_module": "SE.NeutralSubstrate.Assumptions.Contestability",
+      "status": "proved",
+      "description": "If, for every contested causal or normative proposition, some admissible framework combined with the substrate entails its negation, then contestability holds."
     },
     {
       "id": "entailsBottom_combine_adjoin_iff_of_entails",
@@ -301,6 +317,22 @@
       "source_module": "SE.NeutralSubstrate.Neutrality.ByDesign",
       "status": "proved",
       "description": "Neutrality is equivalent to the conjunction of interpretive non-commitment and extension stability."
+    },
+    {
+      "id": "neutral_iff_commonGround_of_restricted",
+      "name": "Neutrality is common ground under foundational restriction",
+      "lean_symbol": "SE.NeutralSubstrate.Neutrality.neutral_iff_commonGround_of_restricted",
+      "source_module": "SE.NeutralSubstrate.Neutrality.Necessity",
+      "status": "proved",
+      "description": "When substrate commitments are restricted to referential commitments and permitted attribution propositions, a substrate is neutral exactly when referential common ground holds. This result does not establish neutrality by design."
+    },
+    {
+      "id": "neutral_iff_extensionStability",
+      "name": "Neutrality is extension stability",
+      "lean_symbol": "SE.NeutralSubstrate.Neutrality.neutral_iff_extensionStability",
+      "source_module": "SE.NeutralSubstrate.Neutrality.PropertyRelation",
+      "status": "proved",
+      "description": "A substrate is neutral exactly when it is consistent with every admissible framework. Checking a finite selection of frameworks does not establish this."
     },
     {
       "id": "neutral_of_neutralByDesign",

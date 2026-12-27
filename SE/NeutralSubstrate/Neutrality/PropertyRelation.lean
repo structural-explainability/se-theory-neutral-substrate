@@ -5,6 +5,7 @@ Authors: Denise M. Case
 -/
 module
 
+public import SE.NeutralSubstrate.Neutrality.ByDesign
 public import SE.NeutralSubstrate.Neutrality.ExtensionStability
 public import SE.NeutralSubstrate.Neutrality.InterpretiveNonCommitment
 
@@ -36,6 +37,11 @@ Only this direction is established.
 Interpretive non-commitment is not claimed to imply extension stability.
 The properties retain separate names because they identify distinct design failures:
 commitment to disputed content and failure of layerability.
+
+Because neutrality is the conjunction of the two properties,
+it holds exactly when extension stability holds.
+This concerns neutrality only.
+It does not establish neutrality by design.
 -/
 
 set_option autoImplicit false
@@ -115,6 +121,28 @@ theorem interpretiveNonCommitment_of_extensionStability
           hstability
           hframework))
         hbottom
+
+-- RR.DEFINES: SE.NeutralSubstrate.Neutrality.neutral_iff_extensionStability
+/--
+A substrate is neutral exactly when it satisfies extension stability.
+
+Extension stability ranges over every admissible framework.
+Consistency with a finite selection of frameworks does not establish it.
+-/
+theorem neutral_iff_extensionStability
+    {L : PropositionalLanguage.{u}}
+    {R : ReferentCarriers.{v}}
+    {C : ConsequenceSystem L}
+    {S : SubstrateSystem.{u, v, w} L R}
+    {s : S.Carrier}
+    {M : FrameworkSystem.{u, x} L.carrier} :
+    Neutral C S s M ↔
+      ExtensionStability C S s M :=
+  ⟨extensionStability_of_neutral,
+    fun hstability =>
+      neutral_iff.mpr
+        ⟨interpretiveNonCommitment_of_extensionStability hstability,
+          hstability⟩⟩
 
 end
 
