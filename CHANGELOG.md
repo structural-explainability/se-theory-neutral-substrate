@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.14.0] - 2026-12-27
+
 ### Added
 
 - Leanguish pages on the documentation site, one for each Lean file,
@@ -690,7 +694,8 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-theory-neutral-substrate/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-theory-neutral-substrate/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/structural-explainability/se-theory-neutral-substrate/releases/tag/v0.14.0
 [0.13.0]: https://github.com/structural-explainability/se-theory-neutral-substrate/releases/tag/v0.13.0
 [0.12.1]: https://github.com/structural-explainability/se-theory-neutral-substrate/releases/tag/v0.12.1
 [0.12.0]: https://github.com/structural-explainability/se-theory-neutral-substrate/releases/tag/v0.12.0
