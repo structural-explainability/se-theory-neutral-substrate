@@ -1,9 +1,12 @@
 #Requires -Version 7.3
 
 <#
-=================================
+============================================================
+SHARED STANDARD: DO NOT EDIT WITHOUT EXPLICIT AUTHORIZATION
+SOURCE: https://github.com/pup-pack/templates
+============================================================
 rel.ps1 (ALL SE LEAN REPOS)
-=================================
+============================================================
 Updated: 2026-12-24
 
 WHY: Run every Lean release check before tagging a release.

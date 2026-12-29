@@ -16,7 +16,7 @@
 name = "se-theory-neutral-substrate" # Package distribution name (lowercase and dashes).
 readme = "README.md"
 requires-python = ">=3.15"
-version = "0.14.0" # CUSTOM: Updated to match the current release version
+version = "0.15.0" # CUSTOM: Updated to match the current release version
 license-files = ["LICENSE"]
 
 # ============================================================

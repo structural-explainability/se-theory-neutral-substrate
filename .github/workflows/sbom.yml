@@ -92,7 +92,7 @@ jobs:
       # ============================================================
 
       - name: B1) Generate SPDX JSON SBOM
-        uses: step-security/sbom-action@eb16f44c4d6e93eb081c681c2be26df28c3ad79a # v0.24.3
+        uses: step-security/sbom-action@99ff15a58bde04a418382ee29de5e7550e06dc07 # v0.24.4
         with:
           path: .
           format: spdx-json
@@ -105,7 +105,7 @@ jobs:
         # inventory to GitHub's Dependency Graph.
 
       - name: B2) Generate CycloneDX JSON SBOM
-        uses: step-security/sbom-action@eb16f44c4d6e93eb081c681c2be26df28c3ad79a # v0.24.3
+        uses: step-security/sbom-action@99ff15a58bde04a418382ee29de5e7550e06dc07 # v0.24.4
         with:
           path: .
           format: cyclonedx-json
