@@ -11,6 +11,14 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Changed
+
+- Docs deployment calls one shared workflow in the organization's `.github`
+  repository. It uses no caches, so that old files are never published.
+- The release procedure links to the one that every theory shares. Releases no
+  longer wait for the docs deployment.
+- Updated the shared project files with `pup-up`.
+
 ---
 
 ## [0.15.0] - 2026-12-29
@@ -627,80 +635,8 @@ Theory update: REFERENCE SYNCHRONIZATION / PAPER TRACEABILITY
 
 ## Release Procedure (Required)
 
-Follow these steps exactly when creating a new release.
-
-### One-Time Zenodo Authorization
-
-1. Sign in to Zenodo.
-2. Open your profile menu in the upper-right.
-3. Select GitHub.
-4. Click Sync now.
-5. Find structural-explainability/ this repo.
-6. Turn on the repository toggle/slider.
-7. Refresh the page and confirm it appears as enabled.
-8. Zenodo will ingest future GitHub Releases from this repo.
-
-### Task 1. Update release metadata (manual edits)
-
-1.1. CITATION.cff: update version and date-released
-1.2. lakefile.toml: update version
-1.3. CHANGELOG.md: add section, move unreleased entries, update links
-1.4. pyproject.toml: update version (near top of the file)
-
-### Task 2. Set Up and Validate
-
-Recommended on Windows. Keep tools updated and check Markdown (requires extra tooling).
-
-```shell
-git update-git-for-windows
-uv self update
-uvx pup-clean@latest
-uvx pup-clean@latest --delete
-npx markdownlint-cli2 --fix
-```
-
-Required. Update GitHub Actions and
-pin all action references to specific vx.y.z SHAs.
-Then audit the resulting GitHub configuration
-for security findings.
-Informational/ignored and some suppressed are fine.
-
-```shell
-uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
-uvx zizmor@latest .github/
-```
-
-Always last. Get situated for release.
-If Mac/linux, use `bash sit.sh`.
-
-```shell
-./rel.ps1
-./sit.ps1
-uvx cffconvert --validate
-uvx --with packaging validate-pyproject pyproject.toml
-uvx se-manifest-schema validate-manifest --strict
-```
-
-Review all generated and modified files before committing.
-
-### Task 3. Commit and Push
-
-```shell
-git add -A
-git commit -m "Prep X.Y.Z"
-git push -u origin main
-```
-
-Verify that all required GitHub Actions complete successfully.
-
-### Task 4. Tag and Push the Release
-
-After the required GitHub Actions succeed:
-
-```shell
-git tag vX.Y.Z -m "X.Y.Z"
-git push origin vX.Y.Z
-```
+Every theory uses the same steps, so they are kept in one place:
+[Release Procedure](https://github.com/structural-explainability/.github/blob/main/CONTRIBUTING.md#release-procedure-maintainers).
 
 ## Only As Needed (delete a tag)
 

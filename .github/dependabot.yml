@@ -4,7 +4,7 @@
 # ============================================================
 # .github/dependabot.yml (ALL-REPOS)
 # ============================================================
-# Updated: 2026-12-23
+# Updated: 2026-12-29
 #
 # WHAT: Dependabot automatically checks for dependency updates
 #       and opens pull requests proposing changes.
@@ -35,6 +35,11 @@ updates:
       # WHY: Regular checks keep executable CI dependencies reasonably current
       # without creating excessive maintenance noise.
       interval: "weekly"
+
+    groups:
+      # WHY: One pull request for all actions is easier to review than one for each.
+      github-actions:
+        patterns: ["*"]
 
     commit-message:
       # WHY: Use a recognizable dependency prefix for filtering and history.
