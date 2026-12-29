@@ -39,6 +39,6 @@ jobs:
       contents: read # WHY: Needed to checkout code.
       id-token: write # WHY: Required by deploy-pages for OIDC authentication.
       pages: write # WHY: Required to deploy to GitHub Pages.
-    uses: structural-explainability/.github/.github/workflows/deploy-lean-docs.yml@b2fd4276d0762a2156a21c2fbecc12b1fd8bcefa # 2026-12-29
+    uses: structural-explainability/.github/.github/workflows/deploy-lean-docs.yml@7f96754145ef15bf377a28b3d5a167cd0a00d1ee # 2026-12-29
     # WHY: Name one exact commit, so a change to the shared workflow arrives only
     #      when this repository is updated.
